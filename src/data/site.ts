@@ -21,6 +21,17 @@ export type Project = {
 
 export const products: Project[] = [
   {
+    slug: "nu-matrix",
+    name: "nu-matrix",
+    blurb: {
+      en: "Real-time audio routing for Windows: a routing grid and a node-based router with per-app capture, VST3/VST2/CLAP plugin hosting, virtual ASIO devices and VBAN. Reads and writes VB-Audio Matrix settings.",
+      fr: "Routage audio en temps réel pour Windows : une grille de routage et un routeur à nœuds avec capture par application, hébergement de plugiciels VST3/VST2/CLAP, périphériques ASIO virtuels et VBAN. Lit et écrit les réglages de VB-Audio Matrix.",
+      es: "Enrutamiento de audio en tiempo real para Windows: una matriz de enrutamiento y un router de nodos con captura por aplicación, plugins VST3/VST2/CLAP, dispositivos ASIO virtuales y VBAN. Lee y escribe la configuración de VB-Audio Matrix.",
+    },
+    tags: ["Rust", "Windows", "audio", "VBAN"],
+    url: "https://github.com/vic10us/nu-matrix",
+  },
+  {
     slug: "parley",
     name: "Parley",
     blurb: {
