@@ -92,7 +92,7 @@ export const products: Project[] = [
   },
 ];
 
-// Maintained, published components. (Older ones live in oldComponents.)
+// Maintained, published components: the first gets the big showcase. (Older ones live in oldComponents.)
 export const components: Project[] = [
   {
     slug: "glass-button",
@@ -105,6 +105,30 @@ export const components: Project[] = [
     tags: ["TypeScript", "WebGL2", "npm"],
     url: "https://github.com/vic10us/glass-button",
     demo: "https://vic10us.github.io/glass-button/",
+  },
+  {
+    slug: "terminal-text",
+    name: "terminal-text",
+    blurb: {
+      en: "Zero-dependency web component that types like a 70s/80s terminal: pauses, backspaces and cursor changes inline in the text.",
+      fr: "Composant web sans dépendance qui tape comme un terminal des années 70/80 : pauses, retours arrière et changements de curseur directement dans le texte.",
+      es: "Componente web sin dependencias que escribe como una terminal de los 70/80: pausas, retrocesos y cambios de cursor dentro del propio texto.",
+    },
+    tags: ["TypeScript", "npm"],
+    url: "https://github.com/vic10us/terminal-text",
+    demo: "https://vic10us.github.io/terminal-text/",
+  },
+  {
+    slug: "stripe-form",
+    name: "stripe-form",
+    blurb: {
+      en: "Add-card dialog and saved-card preview built on Stripe Elements. Card numbers stay in Stripe's iframe, and it submits with a regular form.",
+      fr: "Boîte de dialogue d'ajout de carte et aperçu de carte enregistrée, basés sur Stripe Elements. Les numéros restent dans l'iframe de Stripe, et tout part avec un formulaire ordinaire.",
+      es: "Diálogo para añadir tarjeta y vista previa de tarjeta guardada, basados en Stripe Elements. Los números se quedan en el iframe de Stripe y se envía con un formulario normal.",
+    },
+    tags: ["TypeScript", "Stripe", "npm"],
+    url: "https://github.com/vic10us/stripe-form",
+    demo: "https://vic10us.github.io/stripe-form/",
   },
 ];
 
@@ -151,10 +175,8 @@ export const printProfiles = [
 
 // Legacy components: older, mostly unmaintained. Kept deep in ~/lab on purpose.
 export const oldComponents: { name: string; url: string; note: L }[] = [
-  { name: "terminal-text", url: "https://github.com/vic10us/terminal-text", note: { en: "70s/80s terminal text element", fr: "élément texte de terminal des années 70/80", es: "elemento de texto de terminal de los 70/80" } },
   { name: "paper-search-input", url: "https://vic10us.github.io/paper-search-input/components/paper-search-input/", note: { en: "paper-style search input", fr: "champ de recherche style papier", es: "campo de búsqueda estilo papel" } },
   { name: "cc-form", url: "https://vic10us.github.io/cc-form/components/cc-form/", note: { en: "credit card form with pizzazz", fr: "formulaire de carte de crédit avec du panache", es: "formulario de tarjeta de crédito con estilo" } },
-  { name: "stripe-form", url: "https://github.com/vic10us/stripe-form", note: { en: "Polymer Stripe form", fr: "formulaire Stripe en Polymer", es: "formulario de Stripe en Polymer" } },
   { name: "progress-check-mark", url: "https://vic10us.github.io/progress-check-mark/", note: { en: "progress ring → check mark", fr: "anneau de progression → crochet", es: "anillo de progreso → marca de verificación" } },
   { name: "profile-card", url: "https://github.com/vic10us/profile-card", note: { en: "Google-like profile card", fr: "carte de profil façon Google", es: "tarjeta de perfil al estilo Google" } },
 ];

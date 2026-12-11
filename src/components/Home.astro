@@ -4,6 +4,7 @@ import ProjectCard from "./ProjectCard.astro";
 import FeatureRow from "./FeatureRow.astro";
 import Deprecated from "./Deprecated.astro";
 import ComponentShowcase from "./ComponentShowcase.astro";
+import ComponentCard from "./ComponentCard.astro";
 import Shell from "./Shell.astro";
 import { shots } from "../data/shots";
 import { products, components, streaming, printProfiles, oldComponents, socials, prompt, host } from "../data/site";
@@ -48,7 +49,23 @@ const sections = ["work", "components", "prints", "streaming", "lab", "deprecate
 
     <section id="components">
       <h2 class="ps" data-prompt={prompt}><span class="sr-only">{t.sections.components}: </span><span aria-hidden="true">ls ~/components</span></h2>
-      {components.map((c) => <ComponentShowcase locale={locale} project={c} pkg="@vic10us/glass-button" />)}
+      <ComponentShowcase locale={locale} project={components[0]} pkg="@vic10us/glass-button" />
+      <div class="cards">
+        <ComponentCard locale={locale} project={components[1]} pkg="@vic10us/terminal-text">
+          <terminal-text slot="stage" data-demo class="tt" type-delay="70" blink-speed="300" text={JSON.stringify(t.termDemo)}>&gt;&nbsp;</terminal-text>
+          <Fragment slot="controls">
+            <span>--cursor</span>
+            {["▋", "_", "|"].map((c, i) => <button type="button" data-attr="cursor" data-val={c} aria-pressed={i === 0 ? "true" : "false"}>{c}</button>)}
+          </Fragment>
+        </ComponentCard>
+        <ComponentCard locale={locale} project={components[2]} pkg="@vic10us/stripe-form">
+          <stripe-card-preview slot="stage" data-demo class="scp" card-type="visa" last-four="4242" expiry-month="4" expiry-year="2031" default-card no-remove></stripe-card-preview>
+          <Fragment slot="controls">
+            <span>--card-type</span>
+            {["visa", "mastercard", "amex"].map((c, i) => <button type="button" data-attr="card-type" data-val={c} aria-pressed={i === 0 ? "true" : "false"}>{c}</button>)}
+          </Fragment>
+        </ComponentCard>
+      </div>
     </section>
 
     <section id="prints">
@@ -103,11 +120,25 @@ const sections = ["work", "components", "prints", "streaming", "lab", "deprecate
 
 <script>
   import "@vic10us/glass-button";
+  import "@vic10us/terminal-text";
+  import "@vic10us/stripe-form/stripe-card-preview";
   import "../scripts/page";
   import "../scripts/lang";
 </script>
 
 <style>
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+  .tt {
+    width: 100%; font: 15px var(--mono); white-space: pre-wrap;
+    --terminal-text-pre-text-color: var(--dim); --terminal-text-text-color: var(--hi); --terminal-text-cursor-color: var(--fg);
+  }
+  .tt::part(text) { text-shadow: 0 0 6px #2bff6a66; }
+  .scp {
+    width: 100%; font: 12px var(--mono);
+    --stripe-card-preview-background: #050706; --stripe-card-preview-border: 1px solid var(--line);
+    --stripe-card-preview-color: var(--hi); --stripe-card-preview-logo-color: var(--fg);
+  }
+  @media (max-width: 400px) { .scp { font-size: 11px; } }
   nav.top {
     position: sticky; top: 0; z-index: 5;
     background: rgba(7, 9, 10, 0.92); backdrop-filter: blur(4px);

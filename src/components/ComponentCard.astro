@@ -1,0 +1,71 @@
+---
+import type { Project } from "../data/site";
+import { ui, tag, type Locale } from "../i18n";
+interface Props { project: Project; pkg: string; locale: Locale; }
+const { project: p, pkg, locale } = Astro.props;
+const t = ui[locale];
+---
+<article class="ccard" data-slug={p.slug} data-copy-label={t.copy} data-copied-label={t.copied}>
+  <h3><a href={p.url} rel="noopener">{p.name}</a></h3>
+  <div class="stage"><slot name="stage" /></div>
+  <div class="controls" role="group" aria-label={`${p.name} ${t.options}`}><slot name="controls" /></div>
+  <p>{p.blurb[locale]}</p>
+  <button type="button" class="npm" data-copy={`npm i ${pkg}`} aria-label={`${t.copyLabel}: npm i ${pkg}`}>
+    <span class="dollar">$</span> npm i {pkg} <span class="copied" aria-hidden="true">{t.copy}</span>
+  </button>
+  <div class="meta">
+    {p.tags.map((x) => tag(x, locale)).join(" · ")} · <a href={p.url} rel="noopener">{t.source}</a>{p.demo && <> · <a href={p.demo} rel="noopener">{t.demo}</a></>}
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".ccard[data-slug]").forEach((root) => {
+    const demo = root.querySelector<HTMLElement>("[data-demo]");
+    root.querySelectorAll<HTMLButtonElement>("[data-attr]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const attr = btn.dataset.attr!, val = btn.dataset.val!;
+        if (demo) { if (val) demo.setAttribute(attr, val); else demo.removeAttribute(attr); }
+        root.querySelectorAll<HTMLButtonElement>(`[data-attr="${attr}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      });
+    });
+    const npm = root.querySelector<HTMLButtonElement>(".npm")!;
+    npm.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(npm.dataset.copy!); } catch { /* clipboard blocked */ }
+      const c = npm.querySelector(".copied")!; c.textContent = root.dataset.copiedLabel!;
+      setTimeout(() => { c.textContent = root.dataset.copyLabel!; }, 1500);
+    });
+  });
+</script>
+
+<style>
+  .ccard {
+    display: flex; flex-direction: column; min-width: 0;
+    border: 1px solid var(--line); background: var(--panel); padding: 18px;
+  }
+  .ccard:hover { border-color: var(--fg); box-shadow: 0 0 18px #2bff6a22; }
+  h3 { margin: 0 0 12px; font-size: 16px; }
+  h3 a { color: var(--hi); text-decoration: none; }
+  h3 a::before { content: "▸ "; color: var(--dim); }
+  .stage {
+    height: 120px; border: 1px solid var(--line); padding: 0 14px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(80% 90% at 50% 120%, #08200f, #050706);
+  }
+  .controls { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; min-height: 22px; }
+  .controls :global(span) { color: var(--dim); }
+  .controls :global(button) {
+    font: 12px var(--mono); color: var(--fg); background: transparent; border: 1px solid var(--line); padding: 2px 8px; cursor: pointer;
+  }
+  .controls :global(button:hover) { border-color: var(--fg); }
+  .controls :global(button[aria-pressed="true"]) { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  p { margin: 12px 0; font-size: 13px; opacity: 0.88; flex: 1; }
+  .npm {
+    display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; cursor: pointer; overflow: hidden; white-space: nowrap;
+    font: 12px var(--mono); color: var(--hi); background: #050706; border: 1px solid var(--line); padding: 7px 10px; margin-bottom: 10px;
+  }
+  .npm:hover { border-color: var(--fg); }
+  .npm .dollar { color: var(--dim); }
+  .npm .copied { margin-left: auto; color: var(--dim); font-size: 11px; }
+  .meta { font-size: 12px; color: var(--dim); }
+  .meta a { color: var(--dim); }
+</style>

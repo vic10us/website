@@ -18,6 +18,8 @@
   "private": true,
   "dependencies": {
     "@vic10us/glass-button": "^0.2.0",
+    "@vic10us/stripe-form": "^2.0.1",
+    "@vic10us/terminal-text": "^4.0.1",
     "astro": "^7.4.8"
   },
   "devDependencies": {
