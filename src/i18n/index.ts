@@ -53,6 +53,7 @@ const en = {
       process: "still twitching. poke them anyway.",
     },
     randomize: "randomize",
+    termDemo: ["make things.", "break thnigs~5hings.^400 fix them.", "repeat^300.^300.^300."],
     suggest: { text: "This site is also in English.", go: "switch", dismiss: "dismiss" },
 };
 export type UI = typeof en;
@@ -89,6 +90,7 @@ export const ui: L<UI> = {
       process: "ça bouge encore. tripote-les quand même.",
     },
     randomize: "au hasard",
+    termDemo: ["fabrique des choses.", "brise les chsoes~4oses.^400 répare-les.", "recommence^300.^300.^300."],
     suggest: { text: "Ce site existe aussi en français.", go: "y aller", dismiss: "fermer" },
   },
   es: {
@@ -121,6 +123,7 @@ export const ui: L<UI> = {
       process: "todavía se mueven. tócalas igual.",
     },
     randomize: "aleatorio",
+    termDemo: ["construye cosas.", "rompe csoas~4osas.^400 arréglalas.", "repite^300.^300.^300."],
     suggest: { text: "Este sitio también está en español.", go: "cambiar", dismiss: "cerrar" },
   },
 };

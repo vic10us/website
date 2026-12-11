@@ -230,8 +230,8 @@ const cmds: Record<string, (a: string[]) => void> = {
     if (/lab\/?$/.test(dir)) print("deprecated/  old-components/" + (all ? "  .white-rabbit  .hangar/" : ""));
     else if (/hangar/.test(dir)) cmds.cd(["hangar"]);
     else if (/projects/.test(dir)) print("parley/  rock-atlas/  amass-conductor/  QiDiBoxRFID/  stealthburner-cr10/");
-    else if (/^(~\/)?components\/?$/.test(dir)) print("glass-button/");
-    else if (/old-components/.test(dir)) print("terminal-text  paper-search-input  cc-form  stripe-form  progress-check-mark  profile-card");
+    else if (/^(~\/)?components\/?$/.test(dir)) print("glass-button/  terminal-text/  stripe-form/");
+    else if (/old-components/.test(dir)) print("paper-search-input  cc-form  progress-check-mark  profile-card");
     else print("projects/  components/  prints.log  streaming/  lab/" + (all ? "  .plan  .rocky  .contact  .achievements" : ""));
   },
   cat: (a) => {
